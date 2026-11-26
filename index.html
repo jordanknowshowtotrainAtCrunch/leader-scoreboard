@@ -47,7 +47,7 @@ h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.025em;line-height:1.
 @keyframes pulse{50%{opacity:.45}}
 
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--stroke)}
-.seg button{min-height:46px;padding:0 4px;white-space:nowrap;border:0;border-radius:999px;background:none;font-weight:800;font-size:15.5px;color:var(--soft);transition:background .2s,color .2s}
+.seg button{min-height:46px;padding:0 8px;white-space:normal;line-height:1.15;text-wrap:balance;border:0;border-radius:999px;background:none;font-weight:800;font-size:15.5px;color:var(--soft);transition:background .2s,color .2s}
 .seg button[aria-pressed="true"]{background:#fff;color:#0a1022;box-shadow:0 8px 20px -8px rgba(0,0,0,.7)}
 
 .card{position:relative;border-radius:28px;background:var(--card);border:1px solid var(--stroke);box-shadow:0 24px 60px -28px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.08)}
@@ -67,9 +67,9 @@ h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.025em;line-height:1.
   text-shadow:0 1px 0 #d6f3ff,0 2px 0 #c2e9fb,0 3px 0 #a9dcf5,0 4px 0 #8fcdee,0 5px 0 #7cc0e8,0 16px 30px rgba(4,30,80,.4)}
 .pop{animation:pop .45s cubic-bezier(.3,1.5,.5,1)}
 @keyframes pop{from{transform:scale(.9)}}
-.hero h2{margin:0;font-size:25px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.hero h2{margin:0;font-size:25px;font-weight:800;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
 .def{margin:6px 0 0;font-size:17px;line-height:1.4;font-weight:600;max-width:27em}
-.topline{margin:16px 0 10px;display:flex;align-items:center;gap:8px;font-size:17px;font-weight:800;min-height:24px;line-height:1.25}
+.topline{margin:16px 0 10px;display:flex;align-items:center;gap:8px;font-size:17px;font-weight:800;min-height:24px;line-height:1.25;text-wrap:balance}
 .topline svg{flex:none;width:19px;height:19px;filter:drop-shadow(0 2px 4px rgba(120,70,0,.5))}
 .chips{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .chip{--c:#fff;position:relative;min-width:0;display:flex;align-items:center;gap:9px;min-height:58px;padding:8px 10px 8px 16px;text-align:left;border-radius:18px;border:1px solid rgba(255,255,255,.26);background:rgba(7,18,58,.34);color:#fff;transition:transform .15s}
@@ -99,12 +99,16 @@ h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.025em;line-height:1.
 .grow{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:start}
 .gname b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-top:6px}
 .gname span{display:block;color:var(--soft);font-size:17px;font-weight:600;margin-top:3px}
+.gname .ld span{margin-top:0}
+.gname .lp~.lp{margin-top:7px}
+.gname .lt{font-size:15px;color:var(--muted);line-height:1.3;text-wrap:balance}
 .gnum{font-size:72px;font-weight:800;line-height:.95;letter-spacing:-.045em;text-align:right;color:var(--c2);
   text-shadow:0 1px 0 var(--c),0 2px 0 var(--c),0 3px 0 var(--cd),0 4px 0 var(--cd),0 14px 26px rgba(var(--rgb),.5)}
 .gline{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:28px;margin-top:6px}
-.glab{font-size:17px;font-weight:700;color:var(--ink);text-align:right;margin-left:auto}
+.glab{font-size:17px;font-weight:700;color:var(--ink);text-align:right;margin-left:auto;text-wrap:balance}
 .star{flex:none;display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px 0 8px;border-radius:999px;background:linear-gradient(180deg,#ffe08a,#ffc53d);color:#3a2700;font-size:14px;font-weight:800;white-space:nowrap;visibility:hidden}
 .star.on{visibility:visible}
+.star:not(.on){display:none} /* a hidden pill no longer holds an empty row under the longer labels */
 .star svg{width:13px;height:13px}
 .gmem .star{background:rgba(255,209,102,.13);box-shadow:inset 0 0 0 1px rgba(255,209,102,.5);color:#ffe7ad}.gmem .star path{fill:#ffd166}
 .gmem{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 8px;min-height:30px;margin-top:12px;padding-top:12px;border-top:1px solid var(--stroke)}
@@ -125,7 +129,7 @@ th,td{padding:0;text-align:center;font-weight:700}
 thead th{font-size:14px;color:var(--soft);padding:6px 0 7px;border-radius:12px;line-height:1.25}
 thead th span{display:block;font-size:16px;color:var(--ink);font-weight:800}
 th.cap{padding:14px 2px 7px}
-th.cap div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:16px;font-weight:800;color:var(--ink);text-align:left}
+th.cap div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:16px;font-weight:800;color:var(--ink);text-align:left;text-wrap:balance}
 th.cap div span{font-size:15px;font-weight:700;color:var(--soft);white-space:nowrap}
 td{height:46px;font-size:21px;font-weight:800;background:var(--chip);border-radius:12px}
 thead th.today{background:var(--c);color:#fff;box-shadow:0 6px 16px -6px var(--c)}
@@ -158,6 +162,8 @@ td.future::after{content:"";display:inline-block;width:5px;height:5px;border-rad
   .dpad{padding:2px 12px 18px}thead th span{font-size:15px}td{font-size:20px}
   .who p{padding:10px 14px;grid-template-columns:1fr}.who p b{grid-row:auto}.notes{padding:18px}
 }
+@media (max-width:389px){.seg button{font-size:14.5px;letter-spacing:-.02em}}
+@media (max-width:379px){.gline{flex-wrap:wrap}.gline .star{order:2;margin-left:auto}}
 @media (min-width:920px){
   main{max-width:1040px}
   #board{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:22px;align-items:start}
@@ -178,15 +184,15 @@ td.future::after{content:"";display:inline-block;width:5px;height:5px;border-rad
 <div id="board" hidden>
   <div class="col a">
     <div class="seg" role="group" aria-label="Which number to show">
-      <button type="button" id="seg-pt" aria-pressed="true">New PT clients</button>
-      <button type="button" id="seg-mem" aria-pressed="false">New memberships</button>
+      <button type="button" id="seg-pt" aria-pressed="true">Activated PT clients</button>
+      <button type="button" id="seg-mem" aria-pressed="false">Membership NBUs</button>
     </div>
     <section class="card hero" aria-labelledby="h-kind">
       <span class="orb a" aria-hidden="true"></span><span class="orb b" aria-hidden="true"></span>
       <span class="sheen" id="sheen" aria-hidden="true"></span>
       <p class="eyebrow">All four gyms, this week</p>
       <div class="big num" id="t-big">0</div>
-      <h2 id="h-kind">New PT clients</h2>
+      <h2 id="h-kind">Activated PT clients passed to trainer</h2>
       <p class="def" id="def"></p>
       <p class="topline"><svg id="topstar" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffd166" d="M12 2.2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.4l-6.1 3.4 1.4-6.8L2.2 9.3l6.9-.8z"/></svg><span id="topline"></span></p>
       <div class="chips" id="chips"></div>
@@ -194,14 +200,14 @@ td.future::after{content:"";display:inline-block;width:5px;height:5px;border-rad
   </div>
 
   <div class="col b">
-    <div class="sect"><h2>The four gyms</h2><p>Tap a gym to see each day.</p></div>
+    <div class="sect"><h2>The four gyms</h2><p>Tap a gym to see each day. NBU means new business unit.</p></div>
     <div id="gyms"></div>
   </div>
 
   <section class="card notes" aria-labelledby="h-notes">
     <h2 id="h-notes">How it counts</h2>
-    <p>Each new membership or new PT client adds 1 once the leader has entered it in full. One person can count more than once.</p>
-    <p>FiDi has two leaders, so its number is Zikim and Shannon together.</p>
+    <p>Each membership NBU contribution or activated PT client passed to trainer adds 1 once the leader has entered it in full. NBU means new business unit. One person can count more than once.</p>
+    <p>FiDi has two leaders, so its numbers are Zikim and Shannon together.</p>
     <p>View only. It updates by itself a few minutes after a leader finishes an entry. Questions? Ask your gym's leader or Jordan.</p>
   </section>
 </div>
@@ -305,8 +311,11 @@ var state={data:null,updatedAt:null,demo:demo||null,stale:false,checking:false,e
 var mq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
 function reduce(){return!!(mq&&mq.matches)}
 var DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-var KIND={pt:{h:'New PT clients',def:'Brand-new clients a leader passed to a trainer this week. That trainer could be you.',one:'new PT client',many:'new PT clients',s1:'new PT client',s2:'new PT clients'},
-  mem:{h:'New memberships',def:'New memberships a leader helped bring in this week.',one:'new membership',many:'new memberships',s1:'new membership',s2:'new memberships'}};
+/* Jordan's own terms (2026-11-26): "Membership NBU contribution" and "Activated PT client passed to trainer" */
+var KIND={pt:{h:'Activated PT clients passed to trainer',def:'That trainer could be you.',one:'activated PT client passed to trainer',many:'activated PT clients passed to trainer',s1:'activated PT client',s2:'activated PT clients'},
+  mem:{h:'Membership NBU contributions',def:'NBU means new business unit.',one:'membership NBU contribution',many:'membership NBU contributions',s1:'membership NBU',s2:'membership NBUs'}};
+/* titles from Jordan (2026-11-26) and Domo (2026-11-22) */
+var TITLE={Gabriel:'Assistant Fitness Manager',Zikim:'Fitness Manager',Shannon:'Assistant Fitness Manager',Adaeze:'Fitness Manager',Kirsten:'Fitness Manager'};
 var STAR='M12 2.2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.4l-6.1 3.4 1.4-6.8L2.2 9.3l6.9-.8z';
 var ui={};
 
@@ -328,7 +337,7 @@ function build(){
 
     var card=u.card=el('section','card gym');card.dataset.g=g.id;
     var btn=u.btn=el('button','gbtn');btn.type='button';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','d-'+g.id);
-    var row=el('span','grow'),nm=el('span','gname');nm.appendChild(el('b','',g.name));u.lead=el('span','','');nm.appendChild(u.lead);
+    var row=el('span','grow'),nm=el('span','gname');nm.appendChild(el('b','',g.name));u.lead=el('span','ld');nm.appendChild(u.lead);
     u.pt=el('span','gnum num','0');row.appendChild(nm);row.appendChild(u.pt);
     var line=el('span','gline');u.ptStar=starPill();u.ptLab=el('span','glab','');line.appendChild(u.ptStar);line.appendChild(u.ptLab);row.appendChild(line);
     btn.appendChild(row);
@@ -412,8 +421,9 @@ function render(){
     var v0=x[k0+'Total'],top0=max[k0]>0&&v0===max[k0];
     setNum(u.chipNum,v0,swap);u.chip.classList.toggle('top',top0);u.chip.classList.toggle('wide',v0>9);
     u.chip.setAttribute('aria-label',g.name+', '+v0+' '+word(v0,k0)+(top0?(tops[k0].length>1?', tied for top':', top so far'):'')+'. Show day by day.');
-    var split=names.length>1&&x.leaders.every(function(L){return L.pt!=null});
-    setText(u.lead,(names.length>1?'Leaders: ':'Leader: ')+names.join(' + ')); /* per-leader numbers only inside the opened detail: a named leader at 0 is not shown on the card face */
+    /* each leader on its own lines, name then title; per-leader numbers stay inside the opened detail so a named leader at 0 is not on the card face */
+    if(u.lead._k!==names.join('|')){u.lead._k=names.join('|');u.lead.textContent='';
+      names.forEach(function(nm){u.lead.appendChild(el('span','lp','Leader: '+nm));if(TITLE[nm])u.lead.appendChild(el('span','lt',TITLE[nm]))})}
     ['pt','mem'].forEach(function(k){
       var v=x[k+'Total'],top=max[k]>0&&v===max[k]&&tops[k].length<GYMS.length;
       setNum(u[k],v);setText(u[k+'Lab'],word(v,k));
