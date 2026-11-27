@@ -206,7 +206,7 @@ td.future::after{content:"";display:inline-block;width:5px;height:5px;border-rad
     <h2 id="h-notes">How it counts</h2>
     <p>Each membership NBU contribution or activated PT client passed to trainer adds 1 once the leader has entered it in full. NBU means new business unit. One person can count more than once.</p>
     <p>FiDi has two leaders, so Zikim and Shannon each have their own card.</p>
-    <p>View only. It updates by itself a few minutes after a leader finishes an entry. Questions? Ask a leader at your gym or Jordan.</p>
+    <p>View only. It updates by itself, usually within half a minute of a leader finishing a row. Questions? Ask a leader at your gym or Jordan.</p>
   </section>
 </div>
 
@@ -271,6 +271,26 @@ function parse(text){
     var pt=take('activated PT'),mem=take('membership NBU');
     data.leaders[L.id]={pt:pt,mem:mem,ptTotal:sum(pt),memTotal:sum(mem)}});
   return data}
+/* Google serves the published copy from several caches: a change shows on some within seconds, others lag up to about 5 minutes and can
+   send the older copy after the newer one (measured 2026-11-27). So each day shows the highest value seen in the last 7 minutes of the
+   newest week: a new entry stays up from the first fresh copy, a lagging copy cannot take it back, and a real drop (a row edited back to
+   incomplete) shows once it is the only value left in the window. An older week is ignored while the newer one was seen within the window
+   (a lagging copy after Monday); after that the page follows the sheet back. The window is saved with the page so a reload keeps each
+   copy's own time. */
+var WINDOW=7*60000,seen=[];
+function steady(d,now){
+  var last=seen[seen.length-1];
+  if(last&&d.week!==last.d.week&&(d.week>last.d.week||now-last.at>=WINDOW)){seen=[];last=null}
+  if(!last||d.week===last.d.week)seen.push({at:now,d:d});
+  last=seen[seen.length-1];
+  seen=seen.filter(function(s){return s===last||now-s.at<WINDOW});
+  var out={week:last.d.week,leaders:{}};
+  LEADERS.forEach(function(L){var x={};
+    ['pt','mem'].forEach(function(k){
+      x[k]=last.d.leaders[L.id][k].map(function(_,i){return Math.max.apply(null,seen.map(function(s){return s.d.leaders[L.id][k][i]}))});
+      x[k+'Total']=sum(x[k])});
+    out.leaders[L.id]=x});
+  return out}
 /*PARSE-END*/
 
 /* fixtures, in LEADERS order (Gabriel, Zikim, Shannon, Adaeze, Kirsten): [activated PT days, membership NBU days] */
@@ -424,7 +444,7 @@ function status(){
   var s=$('status');s.classList.toggle('stale',!!state.stale);
   if(!state.data){s.hidden=!!state.error;if(state.error){$('empty').hidden=false;$('board').hidden=true}return}
   s.hidden=false;
-  setText($('statusT'),state.demo?'Demo numbers, not live.':state.stale?'Showing numbers from '+clock(state.updatedAt)+'. Trying again.':'Updated '+clock(state.updatedAt)+'.')}
+  setText($('statusT'),state.demo?'Demo numbers, not live.':state.stale?'Showing numbers from '+clock(state.updatedAt)+'. Trying again.':(state.checking?'':'Live. ')+'Updated '+clock(state.updatedAt)+'.')}
 
 function valid(d){try{return LEADERS.every(function(L){var x=d.leaders[L.id];return x.pt.length===7&&x.mem.length===7&&x.ptTotal>=0&&x.memTotal>=0})&&/^\d{4}-\d\d-\d\d$/.test(d.week)}catch(e){return false}}
 var busy=false;
@@ -432,9 +452,9 @@ function load(){
   if(busy)return;busy=true;
   var ctl=window.AbortController?new AbortController():null,timer=setTimeout(function(){if(ctl)ctl.abort()},15000);
   return fetch(URL_CSV+'&_='+Date.now(),{cache:'no-store',signal:ctl?ctl.signal:undefined}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.text()})
-    .then(function(t){state.data=parse(t);state.updatedAt=Date.now();state.stale=false;state.error=null;
-      try{localStorage.setItem(KEY,JSON.stringify({data:state.data,at:state.updatedAt}))}catch(e){}})
-    .catch(function(e){state.error=String(e&&e.message||e);state.stale=!!state.data})
+    .then(function(t){state.data=steady(parse(t),Date.now());state.updatedAt=Date.now();state.stale=false;state.error=null;state.failedAt=0;
+      try{localStorage.setItem(KEY,JSON.stringify({data:state.data,at:state.updatedAt,seen:seen}))}catch(e){}})
+    .catch(function(e){state.error=String(e&&e.message||e);state.stale=!!state.data;state.failedAt=Date.now()})
     .then(function(){clearTimeout(timer);busy=false;state.checking=false;render();status()})}
 
 build();
@@ -445,8 +465,11 @@ if(demo){
   try{var f=FIX[demo]();state.data=f.data;state.today=f.today;state.updatedAt=Date.now()}catch(e){state.error=String(e&&e.message||e)}
   render();status();
 }else{
-  try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&saved.at&&valid(saved.data)){state.data=saved.data;state.updatedAt=saved.at;state.checking=true;render();status()}}catch(e){}
-  load();setInterval(function(){if(!document.hidden)load()},60000);
+  try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&saved.at&&valid(saved.data)){state.data=saved.data;state.updatedAt=saved.at;
+    if(Array.isArray(saved.seen))seen=saved.seen.filter(function(s){return s&&s.at>0&&valid(s.d)});state.checking=true;render();status()}}catch(e){}
+  /* every 10 s while open (Jordan 2026-11-27: "as soon as one whole entire row is filled up, it updates"); Google's published copy showed a test change within about 8 s;
+     after a failed check it waits a minute, so many phones on one gym Wi-Fi do not keep knocking */
+  load();setInterval(function(){if(!document.hidden&&!(state.failedAt&&Date.now()-state.failedAt<60000))load()},10000);
   document.addEventListener('visibilitychange',function(){if(!document.hidden)load()});
 }
 /* opened from the link: no animation, so it is complete on the first frame */
