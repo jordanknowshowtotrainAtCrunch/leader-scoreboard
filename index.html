@@ -87,10 +87,10 @@ h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.025em;line-height:1.
 .sect h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-.015em}
 .sect p{margin:3px 0 0;color:var(--soft);font-size:16px;min-height:23px}
 
-[data-g="19th"]{--c:#f97316;--c2:#fdba74;--cd:#b8500a;--rgb:249,115,22}
-[data-g="fidi"]{--c:#3b82f6;--c2:#a5c8ff;--cd:#1d4fb8;--rgb:59,130,246}
-[data-g="bowery"]{--c:#8b5cf6;--c2:#cdbdff;--cd:#5a32c4;--rgb:139,92,246}
-[data-g="tribeca"]{--c:#22c55e;--c2:#93f0b4;--cd:#12843c;--rgb:34,197,94}
+[data-g="19th"]{--c:#f97316;--c2:#fdba74;--cd:#b8500a;--rgb:249,115,22;--c4:#fb923c;--rgb2:253,186,116}
+[data-g="fidi"]{--c:#3b82f6;--c2:#a5c8ff;--cd:#1d4fb8;--rgb:59,130,246;--c4:#60a5fa;--rgb2:165,200,255}
+[data-g="bowery"]{--c:#8b5cf6;--c2:#cdbdff;--cd:#5a32c4;--rgb:139,92,246;--c4:#a78bfa;--rgb2:205,189,255}
+[data-g="tribeca"]{--c:#22c55e;--c2:#93f0b4;--cd:#12843c;--rgb:34,197,94;--c4:#4ade80;--rgb2:147,240,180}
 #gyms{display:grid;gap:14px}
 .gym{overflow:hidden;scroll-margin:12px 0;background:linear-gradient(140deg,rgba(var(--rgb),.2),rgba(255,255,255,.055) 58%);transition:border-color .25s,box-shadow .25s}
 .gym::after{content:"";position:absolute;left:0;top:22px;height:74px;width:5px;border-radius:0 5px 5px 0;background:var(--c);box-shadow:0 0 18px 1px var(--c);pointer-events:none}
@@ -110,10 +110,10 @@ h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.025em;line-height:1.
 .star.on{visibility:visible}
 .star:not(.on){display:none} /* a hidden pill no longer holds an empty row under the longer labels */
 .star svg{width:13px;height:13px}
-.gmem .star{background:rgba(255,209,102,.13);box-shadow:inset 0 0 0 1px rgba(255,209,102,.5);color:#ffe7ad}.gmem .star path{fill:#ffd166}
-.gmem{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 8px;min-height:30px;margin-top:12px;padding-top:12px;border-top:1px solid var(--stroke)}
-.gmem .mt{font-size:17px;font-weight:600;color:var(--soft)}
-.gmem .mt b{font-size:24px;font-weight:800;color:var(--ink);letter-spacing:-.02em;margin-right:7px;vertical-align:-2px}
+.gmem{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--stroke)}
+.gmem .gnum{grid-column:2}
+/* membership NBU number: same size and colour as the activated PT number, a deeper shade with a lighter, rounder glow (Jordan 2026-11-26) */
+.gnum.alt{color:var(--c4);text-shadow:0 1px 0 var(--cd),0 2px 0 var(--cd),0 3px 0 var(--cd),0 4px 0 var(--cd),0 0 22px rgba(var(--rgb2),.6),0 14px 28px rgba(var(--rgb2),.35)}
 .dbd{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin-top:14px;border-radius:16px;background:var(--chip);border:1px solid var(--stroke);font-size:16.5px;font-weight:800;transition:background .2s}
 .dbd svg{width:15px;height:15px;transition:transform .25s}
 .gbtn[aria-expanded="true"] .dbd{background:rgba(var(--rgb),.34);border-color:rgba(var(--rgb),.7)}
@@ -153,7 +153,7 @@ td.future::after{content:"";display:inline-block;width:5px;height:5px;border-rad
   .hero{padding:20px 16px 18px}.hero h2{font-size:23px}.def{font-size:16px}.topline{font-size:16px}
   .chips{gap:8px}.chip{padding:8px 5px 8px 14px}.chip b{font-size:27px}.chip strong{font-size:14.5px;letter-spacing:-.025em}.dbd{font-size:15.5px;gap:6px}.chip svg{width:13px;height:13px;top:5px;right:6px}
   .gbtn{padding:16px 14px 16px 20px}.gname b{font-size:22px}.gnum{font-size:62px}
-  .gmem{gap:6px 4px}.gmem .mt{font-size:16px}.gmem .mt b{font-size:21px;margin-right:4px}.star{padding:0 7px 0 5px;gap:3px}
+  .star{padding:0 7px 0 5px;gap:3px}
   .dpad{padding:2px 12px 18px}thead th span{font-size:15px}td{font-size:20px}
   .notes{padding:18px}
 }
@@ -323,8 +323,8 @@ function build(){
     u.pt=el('span','gnum num','0');row.appendChild(nm);row.appendChild(u.pt);
     var line=el('span','gline');u.ptStar=starPill();u.ptLab=el('span','glab','');line.appendChild(u.ptStar);line.appendChild(u.ptLab);row.appendChild(line);
     btn.appendChild(row);
-    var gm=el('span','gmem'),mt=el('span','mt');u.mem=el('b','num','0');u.memLab=el('span','','');mt.appendChild(u.mem);mt.appendChild(u.memLab);
-    u.memStar=starPill();gm.appendChild(mt);gm.appendChild(u.memStar);btn.appendChild(gm);
+    var gm=el('span','gmem');u.mem=el('span','gnum alt num','0');gm.appendChild(u.mem);
+    var ml=el('span','gline');u.memStar=starPill();u.memLab=el('span','glab','');ml.appendChild(u.memStar);ml.appendChild(u.memLab);gm.appendChild(ml);btn.appendChild(gm);
     var dbd=el('span','dbd');u.dbd=el('span','','Day by day');dbd.appendChild(u.dbd);dbd.appendChild(svg('M5 9l7 7 7-7'));btn.appendChild(dbd);
     card.appendChild(btn);
 
