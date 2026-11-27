@@ -271,8 +271,8 @@ function parse(text){
     var pt=take('activated PT'),mem=take('membership NBU');
     data.leaders[L.id]={pt:pt,mem:mem,ptTotal:sum(pt),memTotal:sum(mem)}});
   return data}
-/* Google serves the published copy from several caches: a change shows on some within seconds, others lag up to about 5 minutes and can
-   send the older copy after the newer one (measured 2026-11-27). So each day shows the highest value seen in the last 7 minutes of the
+/* Google serves the published copy from several caches: a change shows on most within seconds, about a third lag up to about 7 minutes
+   and can send the older copy after the newer one (measured 2026-11-27). So each day shows the highest value seen in the last 7 minutes of the
    newest week: a new entry stays up from the first fresh copy, a lagging copy cannot take it back, and a real drop (a row edited back to
    incomplete) shows once it is the only value left in the window. An older week is ignored while the newer one was seen within the window
    (a lagging copy after Monday); after that the page follows the sheet back. The window is saved with the page so a reload keeps each
