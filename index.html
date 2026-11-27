@@ -71,13 +71,15 @@ h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.025em;line-height:1.
 .def{margin:6px 0 0;font-size:17px;line-height:1.4;font-weight:600;max-width:27em}
 .topline{margin:16px 0 10px;display:flex;align-items:center;gap:8px;font-size:17px;font-weight:800;min-height:24px;line-height:1.25;text-wrap:balance}
 .topline svg{flex:none;width:19px;height:19px;filter:drop-shadow(0 2px 4px rgba(120,70,0,.5))}
-.chips{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.chip{--c:#fff;position:relative;min-width:0;display:flex;align-items:center;gap:9px;min-height:58px;padding:8px 10px 8px 16px;text-align:left;border-radius:18px;border:1px solid rgba(255,255,255,.26);background:rgba(7,18,58,.34);color:#fff;transition:transform .15s}
+.chips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.chip{--c:#fff;position:relative;grid-column:span 2;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-height:78px;padding:9px 8px 9px 16px;text-align:left;border-radius:18px;border:1px solid rgba(255,255,255,.26);background:rgba(7,18,58,.34);color:#fff;transition:transform .15s}
 .chip:active{transform:scale(.96)}
 .chip::before{content:"";position:absolute;left:6px;top:11px;bottom:11px;width:5px;border-radius:5px;background:var(--c);box-shadow:0 0 10px var(--c)}
 .chip b{flex:none;font-size:31px;font-weight:800;line-height:1;letter-spacing:-.03em}
-.chip span{flex:1;min-width:0;font-size:15.5px;font-weight:800;line-height:1.15}
-.chip.wide{gap:7px;padding-right:6px}.chip.wide b{font-size:26px}
+.chip:nth-child(n+4){grid-column:span 3}
+.chip span{display:flex;flex-direction:column;min-width:0;max-width:100%;line-height:1.15}
+.chip strong{font-size:15.5px;font-weight:800;overflow-wrap:anywhere}
+.chip small{font-size:12.5px;font-weight:700;opacity:.85}
 .chip svg{position:absolute;top:6px;right:8px;width:15px;height:15px;visibility:hidden}
 .chip.top svg{visibility:visible}
 
@@ -99,8 +101,6 @@ h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.025em;line-height:1.
 .grow{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:start}
 .gname b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-top:6px}
 .gname span{display:block;color:var(--soft);font-size:17px;font-weight:600;margin-top:3px}
-.gname .ld span{margin-top:0}
-.gname .lp~.lp{margin-top:7px}
 .gname .lt{font-size:15px;color:var(--muted);line-height:1.3;text-wrap:balance}
 .gnum{font-size:72px;font-weight:800;line-height:.95;letter-spacing:-.045em;text-align:right;color:var(--c2);
   text-shadow:0 1px 0 var(--c),0 2px 0 var(--c),0 3px 0 var(--cd),0 4px 0 var(--cd),0 14px 26px rgba(var(--rgb),.5)}
@@ -138,11 +138,6 @@ td.today{background:rgba(var(--rgb),.3);box-shadow:inset 0 0 0 2px var(--c)}
 td.future{font-size:0}
 td.future::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--muted);vertical-align:middle}
 .hint{margin:12px 2px 0;font-size:15.5px;color:var(--soft)}
-.who h3{margin:18px 2px 8px;font-size:16px;font-weight:800}
-.who div{display:grid;gap:8px}
-.who p{margin:0;display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;column-gap:10px;background:var(--chip);border-radius:16px;padding:10px 14px;font-size:15.5px;color:var(--soft);font-weight:600;line-height:1.45}
-.who p b{grid-row:1/span 2;font-size:20px;font-weight:800;color:var(--ink)}
-.who p>span{display:block}.who p strong{display:inline-block;min-width:1.3em;color:var(--ink);font-weight:800;font-size:22px;line-height:1.2;vertical-align:-1px}
 
 .notes{padding:20px 22px;display:grid;gap:10px}
 .notes h2{margin:0;font-size:17px;font-weight:800}
@@ -156,13 +151,16 @@ td.future::after{content:"";display:inline-block;width:5px;height:5px;border-rad
 @media (max-width:359px){
   h1{font-size:25px}.week{font-size:16px}.seg button{font-size:14.5px;letter-spacing:-.02em}.eyebrow{font-size:13.5px;letter-spacing:.1em}.gname span{font-size:16px}
   .hero{padding:20px 16px 18px}.hero h2{font-size:23px}.def{font-size:16px}.topline{font-size:16px}
-  .chips{gap:8px}.chip,.chip.wide{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;padding:9px 6px 9px 16px}.chip b,.chip.wide b{font-size:27px}.chip span{flex:none;font-size:14.5px;letter-spacing:-.025em}.dbd{font-size:15.5px;gap:6px}.chip svg{width:13px;height:13px;top:5px;right:6px}
+  .chips{gap:8px}.chip{padding:8px 5px 8px 14px}.chip b{font-size:27px}.chip strong{font-size:14.5px;letter-spacing:-.025em}.dbd{font-size:15.5px;gap:6px}.chip svg{width:13px;height:13px;top:5px;right:6px}
   .gbtn{padding:16px 14px 16px 20px}.gname b{font-size:22px}.gnum{font-size:62px}
   .gmem{gap:6px 4px}.gmem .mt{font-size:16px}.gmem .mt b{font-size:21px;margin-right:4px}.star{padding:0 7px 0 5px;gap:3px}
   .dpad{padding:2px 12px 18px}thead th span{font-size:15px}td{font-size:20px}
-  .who p{padding:10px 14px;grid-template-columns:1fr}.who p b{grid-row:auto}.notes{padding:18px}
+  .notes{padding:18px}
 }
-@media (max-width:389px){.seg button{font-size:14.5px;letter-spacing:-.02em}}
+@media (max-width:389px){.seg button{font-size:14.5px;letter-spacing:-.02em}
+  /* five tiles: under 390px three in a row leave no room for a name, so two in a row and the last one across (not the first, which would read as featured) */
+  .chips{grid-template-columns:repeat(2,minmax(0,1fr))}.chip,.chip:nth-child(n+4){grid-column:auto}
+  .chip:last-child{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;min-height:62px}}
 @media (max-width:379px){.gline{flex-wrap:wrap}.gline .star{order:2;margin-left:auto}}
 @media (min-width:920px){
   main{max-width:1040px}
@@ -200,15 +198,15 @@ td.future::after{content:"";display:inline-block;width:5px;height:5px;border-rad
   </div>
 
   <div class="col b">
-    <div class="sect"><h2>The four gyms</h2><p>Tap a gym to see each day. NBU means new business unit.</p></div>
+    <div class="sect"><h2>The five leaders</h2><p>Tap a leader to see each day. NBU means new business unit.</p></div>
     <div id="gyms"></div>
   </div>
 
   <section class="card notes" aria-labelledby="h-notes">
     <h2 id="h-notes">How it counts</h2>
     <p>Each membership NBU contribution or activated PT client passed to trainer adds 1 once the leader has entered it in full. NBU means new business unit. One person can count more than once.</p>
-    <p>FiDi has two leaders, so its numbers are Zikim and Shannon together.</p>
-    <p>View only. It updates by itself a few minutes after a leader finishes an entry. Questions? Ask your gym's leader or Jordan.</p>
+    <p>FiDi has two leaders, so Zikim and Shannon each have their own card.</p>
+    <p>View only. It updates by itself a few minutes after a leader finishes an entry. Questions? Ask a leader at your gym or Jordan.</p>
   </section>
 </div>
 
@@ -218,15 +216,17 @@ td.future::after{content:"";display:inline-block;width:5px;height:5px;border-rad
 <script>
 (function(){
 'use strict';
-var URL_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vQ7T9mvCCsTNnLmKh-VCIL1Rz6TXWAfgl2_uyJSxMuZOcL2gXtTkfc0HOBs3cEnXxxYIMkutGyoZTW9/pub?gid=487276480&single=true&output=csv';
-var KEY='leader-scoreboard-v2';
-var SAMPLE=",,,,,,,,,\n\"WEEKLY TOTALS — all four gyms, Monday through Sunday\",,,,,,,,,\n,,,,,,,,,\nWeek of Monday,\"Nov 23, 2026\",,,,,,Tracking begins,\"Nov 4, 2026\",\nEnter production on your gym’s tab. Click a gym heading below to open its entry sheet.,,,,,,,,,\nBlank means no entries yet. Counts and sales include complete rows only (marked Ready); n/a is before November 4.,,,,,,,,,\nEntries needing details — review the automatic check on the gym’s tab,,,,,,,,,3\n127 FiDi — Zikim and Shannon,,,,,,,,,\nProduction,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday,Week total,Includes\n,Nov 23,Nov 24,Nov 25,Nov 26,Nov 27,Nov 28,Nov 29,,\nMembership NBUs you contributed to,,0,0,,,,,0,Contributions logged\nNew PT clients you passed to a trainer,,1,1,,,,,2,Brand-new PT clients only\n,,,,,,,,,\n,,,,,,,,,\n,,,,,,,,,\n121 Tribeca — Kirsten,,,,,,,,,\nProduction,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday,Week total,Includes\n,Nov 23,Nov 24,Nov 25,Nov 26,Nov 27,Nov 28,Nov 29,,\nMembership NBUs you contributed to,,,,,,,,,Contributions logged\nNew PT clients you passed to a trainer,,,,,,,,,Brand-new PT clients only\n,,,,,,,,,\n,,,,,,,,,\n,,,,,,,,,\n113 Bowery — Adaeze,,,,,,,,,\nProduction,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday,Week total,Includes\n,Nov 23,Nov 24,Nov 25,Nov 26,Nov 27,Nov 28,Nov 29,,\nMembership NBUs you contributed to,,,,,,,,,Contributions logged\nNew PT clients you passed to a trainer,,,,,,,,,Brand-new PT clients only\n,,,,,,,,,\n,,,,,,,,,\n,,,,,,,,,\n117 19th Street — Gabriel,,,,,,,,,\nProduction,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday,Week total,Includes\n,Nov 23,Nov 24,Nov 25,Nov 26,Nov 27,Nov 28,Nov 29,,\nMembership NBUs you contributed to,1,,,,,,,1,Contributions logged\nNew PT clients you passed to a trainer,0,,,,,,,0,Brand-new PT clients only\n,,,,,,,,,\n,,,,,,,,,\n,,,,,,,,,\n,,,,,,,,,\nLeader production for the selected week,,,,,,,,,\nLeader,Club,Membership NBUs you contributed to,New PT clients you passed to a trainer,Entries needing details,,,,,\nZikim,127 FiDi,,,,,,,,\nKirsten,121 Tribeca,,,,,,,,\nAdaeze,113 Bowery,,,,,,,,\nGabriel,117 19th Street,1,0,0,,,,,\nShannon,127 FiDi,0,2,0,,,,,\n,,,,,,,,,\n,,,,,,,,,\n\"FiDi includes both Zikim and Shannon. Each row records one contribution, not a unique-member count.\",,,,,,,,,\n,,,,,,,,,\n,,,,,,,,,\nDaily routine,,,,,,,,,\n1. Open your gym tab and use the week links to find the correct dates.,,,,,,,,,\n2. Enter each contribution under its day. Include the trainer and kickoff or first-session date/time.,,,,,,,,,\n3. Record brand-new PT clients only.,,,,,,,,,\nThe totals include Saturday and Sunday. No separate check-in is needed.,,,,,,,,,\n,,,,,,,,,\n\"Dated sections are prepared from November 2 through December 6, 2026. Previous entries stay in their original weeks.\",,,,,,,,,";
+var URL_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vQ7T9mvCCsTNnLmKh-VCIL1Rz6TXWAfgl2_uyJSxMuZOcL2gXtTkfc0HOBs3cEnXxxYIMkutGyoZTW9/pub?gid=737271899&single=true&output=csv';
+var KEY='leader-scoreboard-v3';
+var SAMPLE="Leader days (feeds the trainer web page),\"Nov 23, 2026\",\nGabriel membership NBU,\"1,0,0,0,0,0,0\",1\nGabriel activated PT,\"0,0,0,0,0,0,0\",0\nZikim membership NBU,\"0,0,0,0,0,0,0\",0\nZikim activated PT,\"0,0,0,0,0,0,0\",0\nShannon membership NBU,\"0,0,0,0,0,0,0\",0\nShannon activated PT,\"0,1,1,0,0,0,0\",2\nAdaeze membership NBU,\"0,0,0,0,0,0,0\",0\nAdaeze activated PT,\"0,0,0,0,0,0,0\",0\nKirsten membership NBU,\"0,0,0,0,0,0,0\",0\nKirsten activated PT,\"0,0,0,0,0,0,0\",0\n";
 /*PARSE-START*/
-var GYMS=[
-  {id:'19th',label:'117 19th Street',name:'19th Street',leaders:['Gabriel']},
-  {id:'fidi',label:'127 FiDi',name:'FiDi',leaders:['Zikim','Shannon']},
-  {id:'bowery',label:'113 Bowery',name:'Bowery',leaders:['Adaeze']},
-  {id:'tribeca',label:'121 Tribeca',name:'Tribeca',leaders:['Kirsten']}];
+/* one card per leader (Jordan 2026-11-26: "Don't separate it by gym. Separate it by the leader."); titles from Jordan and Domo */
+var LEADERS=[
+  {id:'gabriel',name:'Gabriel',gym:'19th Street',g:'19th',title:'Assistant Fitness Manager'},
+  {id:'zikim',name:'Zikim',gym:'FiDi',g:'fidi',title:'Fitness Manager'},
+  {id:'shannon',name:'Shannon',gym:'FiDi',g:'fidi',title:'Assistant Fitness Manager'},
+  {id:'adaeze',name:'Adaeze',gym:'Bowery',g:'bowery',title:'Fitness Manager'},
+  {id:'kirsten',name:'Kirsten',gym:'Tribeca',g:'tribeca',title:'Fitness Manager'}];
 var MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function parseCSV(t){
   var rows=[],row=[],f='',q=false,i=0,c;
@@ -247,59 +247,42 @@ function n(v){v=String(v==null?'':v).replace(/,/g,'').trim();
   if(/^\d{1,3}(\.0+)?$/.test(v))return parseInt(v,10); /* over 999 is a typo, not a week */
   throw new Error('unexpected value "'+v.slice(0,20)+'"')}
 function sum(a){return a.reduce(function(x,y){return x+y},0)}
+/* the "Leader days" block on the sheet's Scoreboard tab: a label row with the week's Monday, then for each leader a row per measure with the
+   seven days joined by commas and, beside it, the Weekly Totals leader table's week total; a total that disagrees with its days fails the
+   refresh, so the last good numbers stay up */
 function parse(text){
-  var rows=parseCSV(text),w=-1,i;
-  for(i=0;i<rows.length;i++)if(low(rows[i],0).indexOf('week of monday')===0){w=i;break}
-  var m=/^([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2}),?\s+(\d{4})$/.exec(cell(rows[w<0?3:w],1));
+  var rows=parseCSV(text),h=-1,i;
+  for(i=0;i<rows.length;i++)if(low(rows[i],0).indexOf('leader days')===0){h=i;break}
+  if(h<0)throw new Error('leader days not found');
+  var m=/^([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2}),?\s+(\d{4})$/.exec(cell(rows[h],1));
   var mo=m?MONTHS.indexOf(m[1][0].toUpperCase()+m[1].slice(1).toLowerCase()):-1;
   if(mo<0)throw new Error('week not found');
-  if(new Date(Date.UTC(+m[3],mo,+m[2])).getUTCDay()!==1||new Date(Date.UTC(+m[3],mo,+m[2])).getUTCDate()!==+m[2])throw new Error('week does not start on a Monday');
-  var data={week:m[3]+'-'+('0'+(mo+1)).slice(-2)+'-'+('0'+m[2]).slice(-2),gyms:{}};
-  var starts=GYMS.map(function(g){for(var k=0;k<rows.length;k++)if(low(rows[k],0).indexOf(g.label.toLowerCase())===0)return k;return -1});
-  GYMS.forEach(function(g,gi){
-    var s=starts[gi],mem,pt,k,dates;
-    if(s<0)throw new Error(g.label+' not found');
-    for(k=s+1;k<rows.length&&k<=s+10&&starts.indexOf(k)<0;k++){
-      if(!dates&&!mem&&!pt)dates=/^([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2})$/.exec(cell(rows[k],1));
-      if(!mem&&low(rows[k],0).indexOf('membership nbus')===0)mem=rows[k];
-      if(!pt&&low(rows[k],0).indexOf('new pt clients')===0)pt=rows[k]}
-    if(!mem||!pt)throw new Error(g.label+' rows not found');
-    /* the block's own Monday date must be the week's Monday */
-    if(dates&&(dates[1].toLowerCase()!==m[1].toLowerCase()||+dates[2]!==+m[2]))throw new Error(g.label+' dates do not match the week');
-    /* the week number is the sum of the seven days, so the card and its day by day always agree; if the sheet's own week total disagrees the refresh fails and the last good numbers stay up */
-    function take(r){if(r.length<9)throw new Error(g.label+' row cut short');var d=[1,2,3,4,5,6,7].map(function(c){return n(r[c])});var t=cell(r,8);n(t);if(/^\d/.test(t)&&n(t)!==sum(d))throw new Error(g.label+' week total does not match its days');return{d:d,t:sum(d)}}
-    var a=take(pt),b=take(mem);
-    data.gyms[g.id]={pt:a.d,mem:b.d,ptTotal:a.t,memTotal:b.t,leaders:[]}});
-  var h=-1;for(i=0;i<rows.length;i++)if(low(rows[i],0)==='leader'){h=i;break}
-  if(h<0)throw new Error('leader table not found');
-  var mc=2,pc=3;rows[h].forEach(function(_,c){var v=low(rows[h],c);if(v.indexOf('membership')===0)mc=c;if(v.indexOf('new pt')===0)pc=c});
-  /* only the five known leaders count, matched by first name and club; anything else in the table is ignored */
-  var found={};
-  for(i=h+1;i<rows.length&&i<=h+12&&cell(rows[i],0);i++){
-    var first=low(rows[i],0).split(/\s+/)[0],club=low(rows[i],1);
-    GYMS.forEach(function(g){if(club.indexOf(g.label.toLowerCase())===0)g.leaders.forEach(function(nm){
-      if(nm.toLowerCase()!==first||found[nm])return;
-      if(rows[i].length<=Math.max(mc,pc))throw new Error('leader row cut short');
-      found[nm]={mem:n(rows[i][mc]),pt:n(rows[i][pc])}})})}
-  /* a gym missing one of its leader rows keeps its names and shows no personal numbers */
-  GYMS.forEach(function(g){var all=g.leaders.every(function(nm){return found[nm]});
-    data.gyms[g.id].leaders=g.leaders.map(function(nm){return{name:nm,mem:all?found[nm].mem:null,pt:all?found[nm].pt:null}})});
+  var d0=new Date(Date.UTC(+m[3],mo,+m[2]));
+  if(d0.getUTCDay()!==1||d0.getUTCDate()!==+m[2])throw new Error('week does not start on a Monday');
+  var data={week:m[3]+'-'+('0'+(mo+1)).slice(-2)+'-'+('0'+m[2]).slice(-2),leaders:{}};
+  LEADERS.forEach(function(L){
+    function take(what){var want=(L.name+' '+what).toLowerCase();
+      for(var k=h+1;k<rows.length&&k<=h+12;k++)if(low(rows[k],0)===want){
+        var d=cell(rows[k],1).split(',').map(n),t=cell(rows[k],2);
+        if(d.length!==7)throw new Error(want+' has '+d.length+' days');
+        if(t!==''&&n(t)!==sum(d))throw new Error(want+' week total does not match its days');
+        return d}
+      throw new Error(want+' not found')}
+    var pt=take('activated PT'),mem=take('membership NBU');
+    data.leaders[L.id]={pt:pt,mem:mem,ptTotal:sum(pt),memTotal:sum(mem)}});
   return data}
 /*PARSE-END*/
 
-/* fixtures: lists are in the order FiDi, Tribeca, Bowery, 19th Street */
+/* fixtures, in LEADERS order (Gabriel, Zikim, Shannon, Adaeze, Kirsten): [activated PT days, membership NBU days] */
 function spread(t,days){var a=[0,0,0,0,0,0,0];for(var i=0;i<t;i++)a[i%days]++;return a}
 function pad(a){a=a.slice();while(a.length<7)a.push(0);return a}
-function fx(pt,mem,L){var ids=['fidi','tribeca','bowery','19th'],who={fidi:[0,1],tribeca:[2],bowery:[3],'19th':[4]},
-  names=['Zikim','Shannon','Kirsten','Adaeze','Gabriel'],d={week:'2026-11-23',gyms:{}};
-  ids.forEach(function(id,i){d.gyms[id]={pt:pad(pt[i]),mem:pad(mem[i]),ptTotal:sum(pt[i]),memTotal:sum(mem[i]),
-    leaders:who[id].map(function(k){return{name:names[k],mem:L[k][0],pt:L[k][1]}})}});return d}
-function sp(list,days){return list.map(function(t){return spread(t,days)})}
+function fx(list){var d={week:'2026-11-23',leaders:{}};LEADERS.forEach(function(L,i){var pt=pad(list[i][0]),mem=pad(list[i][1]);d.leaders[L.id]={pt:pt,mem:mem,ptTotal:sum(pt),memTotal:sum(mem)}});return d}
+function sp(pt,mem,days){return pt.map(function(t,i){return[spread(t,days),spread(mem[i],days)]})}
 var FIX={
-  mid:function(){return{today:2,data:fx([[1,2,0],[2,1,1],[0,0,1],[1,1,3]],[[2,1,1],[1,0,2],[0,1,0],[3,2,1]],[[3,2],[1,1],[3,4],[1,1],[6,5]])}},
-  zero:function(){return{today:0,data:fx([[],[],[],[]],[[],[],[],[]],[[0,0],[0,0],[0,0],[0,0],[0,0]])}},
-  tie:function(){return{today:3,data:fx(sp([4,4,1,2],4),sp([2,2,2,2],4),[[1,2],[1,2],[2,4],[2,1],[2,2]])}},
-  big:function(){return{today:6,data:fx(sp([23,18,31,12],7),sp([41,37,29,55],7),[[21,12],[20,11],[37,18],[29,31],[55,12]])}},
+  mid:function(){return{today:2,data:fx([[[1,1,3],[3,2,1]],[[1,1,0],[2,0,1]],[[0,1,0],[0,1,0]],[[0,0,1],[0,1,0]],[[2,1,1],[1,0,2]]])}},
+  zero:function(){return{today:0,data:fx([[[],[]],[[],[]],[[],[]],[[],[]],[[],[]]])}},
+  tie:function(){return{today:3,data:fx(sp([2,1,4,1,4],[2,2,2,2,2],4))}},
+  big:function(){return{today:6,data:fx(sp([12,18,5,31,18],[55,21,20,29,37],7))}},
   'live-sample':function(){return{today:null,data:parse(SAMPLE)}}};
 
 /* ---------- page ---------- */
@@ -314,8 +297,6 @@ var DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 /* Jordan's own terms (2026-11-26): "Membership NBU contribution" and "Activated PT client passed to trainer" */
 var KIND={pt:{h:'Activated PT clients passed to trainer',def:'That trainer could be you.',one:'activated PT client passed to trainer',many:'activated PT clients passed to trainer',s1:'activated PT client',s2:'activated PT clients'},
   mem:{h:'Membership NBU contributions',def:'NBU means new business unit.',one:'membership NBU contribution',many:'membership NBU contributions',s1:'membership NBU',s2:'membership NBUs'}};
-/* titles from Jordan (2026-11-26) and Domo (2026-11-22) */
-var TITLE={Gabriel:'Assistant Fitness Manager',Zikim:'Fitness Manager',Shannon:'Assistant Fitness Manager',Adaeze:'Fitness Manager',Kirsten:'Fitness Manager'};
 var STAR='M12 2.2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.4l-6.1 3.4 1.4-6.8L2.2 9.3l6.9-.8z';
 var ui={};
 
@@ -328,16 +309,17 @@ function starPill(){var s=el('span','star');s.appendChild(svg(STAR,'#3a2700'));s
 function word(v,k,short){var K=KIND[k];return v===1?(short?K.s1:K.one):(short?K.s2:K.many)}
 
 function build(){
-  GYMS.forEach(function(g){
-    var u=ui[g.id]={};
-    /* hero chip: jumps to the gym and opens its days */
-    var chip=u.chip=el('button','chip');chip.type='button';chip.dataset.g=g.id;
-    u.chipNum=el('b','num','0');chip.appendChild(u.chipNum);chip.appendChild(el('span','',g.name));chip.appendChild(svg(STAR,'#ffd166'));
-    chip.addEventListener('click',function(){openGym(g.id,true)});$('chips').appendChild(chip);
+  LEADERS.forEach(function(L){
+    var u=ui[L.id]={};
+    /* hero tile: jumps to the leader's card and opens the days */
+    var chip=u.chip=el('button','chip');chip.type='button';chip.dataset.g=L.g;
+    var cn=el('span','');cn.appendChild(el('strong','',L.name));cn.appendChild(el('small','',L.gym));
+    u.chipNum=el('b','num','0');chip.appendChild(u.chipNum);chip.appendChild(cn);chip.appendChild(svg(STAR,'#ffd166'));
+    chip.addEventListener('click',function(){openGym(L.id,true)});$('chips').appendChild(chip);
 
-    var card=u.card=el('section','card gym');card.dataset.g=g.id;
-    var btn=u.btn=el('button','gbtn');btn.type='button';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','d-'+g.id);
-    var row=el('span','grow'),nm=el('span','gname');nm.appendChild(el('b','',g.name));u.lead=el('span','ld');nm.appendChild(u.lead);
+    var card=u.card=el('section','card gym');card.dataset.g=L.g;
+    var btn=u.btn=el('button','gbtn');btn.type='button';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','d-'+L.id);
+    var row=el('span','grow'),nm=el('span','gname');nm.appendChild(el('b','',L.name));nm.appendChild(el('span','',L.gym));nm.appendChild(el('span','lt',L.title));
     u.pt=el('span','gnum num','0');row.appendChild(nm);row.appendChild(u.pt);
     var line=el('span','gline');u.ptStar=starPill();u.ptLab=el('span','glab','');line.appendChild(u.ptStar);line.appendChild(u.ptLab);row.appendChild(line);
     btn.appendChild(row);
@@ -346,7 +328,7 @@ function build(){
     var dbd=el('span','dbd');u.dbd=el('span','','Day by day');dbd.appendChild(u.dbd);dbd.appendChild(svg('M5 9l7 7 7-7'));btn.appendChild(dbd);
     card.appendChild(btn);
 
-    var wrap=el('div','dwrap');wrap.id='d-'+g.id;var d=el('div','detail'),p=el('div','dpad');
+    var wrap=el('div','dwrap');wrap.id='d-'+L.id;var d=el('div','detail'),p=el('div','dpad');
     var t=el('table'),th=el('thead'),tr=el('tr');u.heads=[];u.cells={pt:[],mem:[]};u.wk={};
     DAYS.forEach(function(day){var h=el('th','',day);h.scope='col';h.appendChild(el('span','num',''));u.heads.push(h);tr.appendChild(h)});
     th.appendChild(tr);t.appendChild(th);var tb=el('tbody');
@@ -354,13 +336,8 @@ function build(){
       var r1=el('tr'),c=el('th','cap'),dv=el('div','',KIND[k].h);c.colSpan=7;c.scope='rowgroup';u.wk[k]=el('span','num','');dv.appendChild(u.wk[k]);c.appendChild(dv);r1.appendChild(c);tb.appendChild(r1);
       var r2=el('tr');DAYS.forEach(function(){var td=el('td','num','0');u.cells[k].push(td);r2.appendChild(td)});tb.appendChild(r2)});
     t.appendChild(tb);p.appendChild(t);u.hint=el('p','hint','');p.appendChild(u.hint);
-    if(g.leaders.length>1){u.who=el('div','who');u.who.appendChild(el('h3','','Each leader this week'));u.whoBox=el('div');u.who.appendChild(u.whoBox);u.whoRows=[];
-      g.leaders.forEach(function(){var r={p:el('p'),name:el('b',''),pt:el('strong','num',''),ptW:el('span'),mem:el('strong','num',''),memW:el('span')};
-        var a=el('span'),b=el('span');a.appendChild(r.pt);a.appendChild(r.ptW);b.appendChild(r.mem);b.appendChild(r.memW);
-        r.p.appendChild(r.name);r.p.appendChild(a);r.p.appendChild(b);u.whoBox.appendChild(r.p);u.whoRows.push(r)});
-      p.appendChild(u.who)}
     d.appendChild(p);wrap.appendChild(d);card.appendChild(wrap);
-    btn.addEventListener('click',function(){openGym(state.open===g.id?null:g.id)});
+    btn.addEventListener('click',function(){openGym(state.open===L.id?null:L.id)});
     $('gyms').appendChild(card)});
   ['pt','mem'].forEach(function(k){$('seg-'+k).addEventListener('click',function(){if(state.kind===k)return;state.kind=k;render();
     if(!reduce()){var b=$('t-big'),s=$('sheen');b.classList.remove('pop');s.classList.remove('go');void b.offsetWidth;b.classList.add('pop');s.classList.add('go')}})});
@@ -372,7 +349,7 @@ function openGym(id,scroll){
   state.open=id;
   /* a gym closing because another was tapped shuts at once, so the page can be held still under the finger */
   if(prev&&id&&prev!==id)ui[prev].card.classList.add('snap');
-  GYMS.forEach(function(g){var u=ui[g.id],on=g.id===id;u.card.classList.toggle('open',on);u.btn.setAttribute('aria-expanded',on?'true':'false');setText(u.dbd,on?'Close':'Day by day')});
+  LEADERS.forEach(function(g){var u=ui[g.id],on=g.id===id;u.card.classList.toggle('open',on);u.btn.setAttribute('aria-expanded',on?'true':'false');setText(u.dbd,on?'Close':'Day by day')});
   if(card&&!scroll){var dy=card.getBoundingClientRect().top-y0;if(dy)window.scrollBy(0,dy)}
   if(prev&&ui[prev])ui[prev].card.classList.remove('snap');
   if(id)setTimeout(function(){if(state.open!==id)return;
@@ -400,7 +377,7 @@ function todayIndex(week){return Math.round((utc(nyToday())-utc(week))/864e5)} /
 function topLine(names){
   if(!names.length)return'Nothing on the board yet.';
   if(names.length===1)return names[0]+' is top so far.';
-  if(names.length===GYMS.length)return'All four gyms are tied for top.';
+  if(names.length===LEADERS.length)return'All five leaders are tied for top.';
   return names.slice(0,-1).join(', ')+' and '+names[names.length-1]+' are tied for top.'}
 
 var lastKind=null;
@@ -411,21 +388,19 @@ function render(){
   var a=day(0),b=day(6);
   setText($('week'),'Mon '+a.m+' '+a.d+' to Sun '+b.m+' '+b.d+'.');
   var tot={pt:0,mem:0},max={pt:0,mem:0},tops={pt:[],mem:[]};
-  GYMS.forEach(function(g){var x=d.gyms[g.id];tot.pt+=x.ptTotal;tot.mem+=x.memTotal;max.pt=Math.max(max.pt,x.ptTotal);max.mem=Math.max(max.mem,x.memTotal)});
-  ['pt','mem'].forEach(function(k){if(max[k]>0)GYMS.forEach(function(g){if(d.gyms[g.id][k+'Total']===max[k])tops[k].push(g.name)})});
+  LEADERS.forEach(function(g){var x=d.leaders[g.id];tot.pt+=x.ptTotal;tot.mem+=x.memTotal;max.pt=Math.max(max.pt,x.ptTotal);max.mem=Math.max(max.mem,x.memTotal)});
+  ['pt','mem'].forEach(function(k){if(max[k]>0)LEADERS.forEach(function(g){if(d.leaders[g.id][k+'Total']===max[k])tops[k].push(g.name)})});
   /* hero follows the switch */
   $('seg-pt').setAttribute('aria-pressed',k0==='pt'?'true':'false');$('seg-mem').setAttribute('aria-pressed',k0==='mem'?'true':'false');
   setNum($('t-big'),tot[k0],swap);setText($('h-kind'),KIND[k0].h);setText($('def'),KIND[k0].def);
   setText($('topline'),topLine(tops[k0]));$('topstar').style.display=tops[k0].length?'':'none';
-  GYMS.forEach(function(g){var u=ui[g.id],x=d.gyms[g.id],names=x.leaders.map(function(L){return L.name});
-    var v0=x[k0+'Total'],top0=max[k0]>0&&v0===max[k0];
-    setNum(u.chipNum,v0,swap);u.chip.classList.toggle('top',top0);u.chip.classList.toggle('wide',v0>9);
-    u.chip.setAttribute('aria-label',g.name+', '+v0+' '+word(v0,k0)+(top0?(tops[k0].length>1?', tied for top':', top so far'):'')+'. Show day by day.');
-    /* each leader on its own lines, name then title; per-leader numbers stay inside the opened detail so a named leader at 0 is not on the card face */
-    if(u.lead._k!==names.join('|')){u.lead._k=names.join('|');u.lead.textContent='';
-      names.forEach(function(nm){u.lead.appendChild(el('span','lp','Leader: '+nm));if(TITLE[nm])u.lead.appendChild(el('span','lt',TITLE[nm]))})}
+  LEADERS.forEach(function(g){var u=ui[g.id],x=d.leaders[g.id];
+    var v0=x[k0+'Total'],top0=max[k0]>0&&v0===max[k0]&&tops[k0].length<LEADERS.length;
+    setNum(u.chipNum,v0,swap);u.chip.classList.toggle('top',top0);
+    u.chip.setAttribute('aria-label',g.name+', '+g.gym+', '+v0+' '+word(v0,k0)+(top0?(tops[k0].length>1?', tied for top':', top so far'):'')+'. Show day by day.');
     ['pt','mem'].forEach(function(k){
-      var v=x[k+'Total'],top=max[k]>0&&v===max[k]&&tops[k].length<GYMS.length;
+      /* a card shows the pill only for the number being viewed, so it agrees with the top line */
+      var v=x[k+'Total'],top=k===k0&&max[k]>0&&v===max[k]&&tops[k].length<LEADERS.length;
       setNum(u[k],v);setText(u[k+'Lab'],word(v,k));
       u[k+'Star'].classList.toggle('on',top);setText(u[k+'Star'].lastChild,top?(tops[k].length>1?'Tied for top':'Top so far'):'');
       setText(u.wk[k],'Week: '+v);
@@ -435,8 +410,7 @@ function render(){
     u.heads.forEach(function(h,i){setText(h.lastChild,String(day(i).d));h.classList.toggle('today',i===ti);h.classList.toggle('future',i>ti);
       if(i===ti)h.setAttribute('aria-label',DAYS[i]+' '+day(i).d+', today');else h.removeAttribute('aria-label')});
     setText(u.hint,ti>=0&&ti<=6?'Today is the highlighted day. Later days fill in as the week goes on.':'');
-    if(u.who){var ok=x.leaders.length===u.whoRows.length&&x.leaders.every(function(L){return L.pt!=null});u.who.hidden=!ok;
-      if(ok)x.leaders.forEach(function(L,i){var r=u.whoRows[i];setText(r.name,L.name);setText(r.pt,String(L.pt));setText(r.ptW,' '+word(L.pt,'pt',true));setText(r.mem,String(L.mem));setText(r.memW,' '+word(L.mem,'mem',true))})}});
+  });
   $('board').hidden=false;$('empty').hidden=true}
 
 function clock(ts){var d=new Date(ts),t=d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
@@ -447,7 +421,7 @@ function status(){
   s.hidden=false;
   setText($('statusT'),state.demo?'Demo numbers, not live.':state.stale?'Showing numbers from '+clock(state.updatedAt)+'. Trying again.':'Updated '+clock(state.updatedAt)+'.')}
 
-function valid(d){try{return GYMS.every(function(g){var x=d.gyms[g.id];return x.pt.length===7&&x.mem.length===7&&x.ptTotal>=0&&x.memTotal>=0&&x.leaders.length>0})&&/^\d{4}-\d\d-\d\d$/.test(d.week)}catch(e){return false}}
+function valid(d){try{return LEADERS.every(function(L){var x=d.leaders[L.id];return x.pt.length===7&&x.mem.length===7&&x.ptTotal>=0&&x.memTotal>=0})&&/^\d{4}-\d\d-\d\d$/.test(d.week)}catch(e){return false}}
 var busy=false;
 function load(){
   if(busy)return;busy=true;
