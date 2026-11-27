@@ -380,7 +380,7 @@ function topLine(names){
   if(names.length===LEADERS.length)return'All five leaders are tied for top.';
   return names.slice(0,-1).join(', ')+' and '+names[names.length-1]+' are tied for top.'}
 
-var lastKind=null;
+var lastKind=null,lastOrder=null;
 function render(){
   var d=state.data;if(!d)return;
   var ti=state.today!=null?state.today:todayIndex(d.week),mon=utc(d.week),k0=state.kind,swap=lastKind!==k0;lastKind=k0;
@@ -394,6 +394,11 @@ function render(){
   $('seg-pt').setAttribute('aria-pressed',k0==='pt'?'true':'false');$('seg-mem').setAttribute('aria-pressed',k0==='mem'?'true':'false');
   setNum($('t-big'),tot[k0],swap);setText($('h-kind'),KIND[k0].h);setText($('def'),KIND[k0].def);
   setText($('topline'),topLine(tops[k0]));$('topstar').style.display=tops[k0].length?'':'none';
+  /* cards and tiles in order of the number being viewed, highest first (Jordan 2026-11-26: "sort the cards by who's on top");
+     a tie goes to the other number, then club order; the nodes move only when the order changes */
+  var k1=k0==='pt'?'mem':'pt',order=LEADERS.map(function(g,i){return{id:g.id,i:i,x:d.leaders[g.id]}})
+    .sort(function(p,q){return q.x[k0+'Total']-p.x[k0+'Total']||q.x[k1+'Total']-p.x[k1+'Total']||p.i-q.i}).map(function(o){return o.id});
+  if(order.join()!==lastOrder){lastOrder=order.join();order.forEach(function(id){$('chips').appendChild(ui[id].chip);$('gyms').appendChild(ui[id].card)})}
   LEADERS.forEach(function(g){var u=ui[g.id],x=d.leaders[g.id];
     var v0=x[k0+'Total'],top0=max[k0]>0&&v0===max[k0]&&tops[k0].length<LEADERS.length;
     setNum(u.chipNum,v0,swap);u.chip.classList.toggle('top',top0);
