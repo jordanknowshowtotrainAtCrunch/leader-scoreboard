@@ -168,9 +168,9 @@ td.future::after{content:"";display:inline-block;width:5px;height:5px;border-rad
   .notes{padding:18px}
 }
 @media (max-width:389px){.seg button{font-size:14.5px;letter-spacing:-.02em}
-  /* five tiles: under 390px three in a row leave no room for a name, so two in a row and the last one across (not the first, which would read as featured) */
+  /* Two columns keep leader names readable on narrow screens. */
   .chips{grid-template-columns:repeat(2,minmax(0,1fr))}.chip,.chip:nth-child(n+4){grid-column:auto}
-  .chip:last-child{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;min-height:62px}}
+}
 @media (max-width:379px){.gline{flex-wrap:wrap}.gline .star{order:2;margin-left:auto}}
 @media (min-width:920px){
   main{max-width:1040px}
@@ -208,7 +208,7 @@ td.future::after{content:"";display:inline-block;width:5px;height:5px;border-rad
   </div>
 
   <div class="col b">
-    <div class="sect"><h2>The five leaders</h2><p>Tap a leader to see each day. NBU means new business unit.</p></div>
+    <div class="sect"><h2>The leaders</h2><p>Tap a leader to see each day. NBU means new business unit.</p></div>
     <div id="gyms"></div>
   </div>
 
@@ -414,7 +414,7 @@ function todayIndex(week){return Math.round((utc(nyToday())-utc(week))/864e5)} /
 function topLine(names){
   if(!names.length)return'Nothing on the board yet.';
   if(names.length===1)return names[0]+' is top so far.';
-  if(names.length===LEADERS.length)return'All five leaders are tied for top.';
+  if(names.length===LEADERS.length)return'All leaders are tied for top.';
   return names.slice(0,-1).join(', ')+' and '+names[names.length-1]+' are tied for top.'}
 
 var lastKind=null,lastOrder=null;
