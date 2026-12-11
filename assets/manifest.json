@@ -1,10 +1,5 @@
 {
-  "crown": false,
-  "streak": false,
-  "crests": {
-    "19th": "crest-19th.png",
-    "fidi": "crest-fidi.png",
-    "bowery": "crest-bowery.png",
-    "tribeca": "crest-tribeca.png"
-  }
+    "crown": false,
+    "streak": false,
+    "crests": {}
 }
